@@ -1,7 +1,7 @@
 package com.example.project.service;
 
-import javax.mail.MessagingException;
-import javax.mail.internet.MimeMessage;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -28,7 +28,7 @@ public class EmailService {
         MimeMessageHelper helper = new MimeMessageHelper(message, true);
 
         // Set From (use configured username as default from)
-        if (mailFrom != null && !mailFrom.trim().isEmpty()) {
+        if (mailFrom != null && !mailFrom.isBlank()) {
             helper.setFrom(mailFrom);
         }
 

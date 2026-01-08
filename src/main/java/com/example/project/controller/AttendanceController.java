@@ -91,7 +91,7 @@ public class AttendanceController {
                                                              @RequestParam(required = false, defaultValue = "daily") String type) {
         LocalDate target;
         try {
-            target = (date != null && !date.trim().isEmpty()) ? LocalDate.parse(date) : LocalDate.now();
+            target = (date != null && !date.isBlank()) ? LocalDate.parse(date) : LocalDate.now();
         } catch (Exception e) {
             target = LocalDate.now();
         }
@@ -315,7 +315,7 @@ public class AttendanceController {
                     + " - Attendance Report Chennai (408)";
 
             // If UI didn't supply recipients, fall back to controller defaults
-            if (to == null || to.trim().isEmpty()) {
+            if (to == null || to.isBlank()) {
                 toArr = DEFAULT_TO;
             } else {
                 toArr = Arrays.stream(to.split(","))
@@ -324,7 +324,7 @@ public class AttendanceController {
                         .toArray(String[]::new);
             }
 
-            if (cc == null || cc.trim().isEmpty()) {
+            if (cc == null || cc.isBlank()) {
                 ccArr = DEFAULT_CC;
             } else {
                 ccArr = Arrays.stream(cc.split(","))
@@ -346,7 +346,7 @@ public class AttendanceController {
                 logEntry.setReportDate(target);
                 logEntry.setType("Daily");
                 // append source marker (Manual by default)
-                String src = (source != null && !source.trim().isEmpty()) ? source : "Manual";
+                String src = (source != null && !source.isBlank()) ? source : "Manual";
                 logEntry.setSummary(buildSummary(records.size(), src));
                 logEntry.setStatus("Success");
                 // removed email metadata fields from AttendanceReportLog; only persist UI-facing fields
@@ -360,7 +360,7 @@ public class AttendanceController {
                 AttendanceReportLog logEntry = new AttendanceReportLog();
                 logEntry.setReportDate(target);
                 logEntry.setType("Daily");
-                String src = (source != null && !source.trim().isEmpty()) ? source : "Manual";
+                String src = (source != null && !source.isBlank()) ? source : "Manual";
                 logEntry.setSummary(buildSummary(records.size(), src));
                 logEntry.setStatus("Failed: " + ex.getMessage());
                 // removed email metadata fields from AttendanceReportLog
@@ -376,7 +376,7 @@ public class AttendanceController {
             AttendanceReportLog logEntry = new AttendanceReportLog();
             logEntry.setReportDate(target);
             logEntry.setType("Daily");
-            String src = (source != null && !source.trim().isEmpty()) ? source : "Manual";
+            String src = (source != null && !source.isBlank()) ? source : "Manual";
             logEntry.setSummary(buildSummary(0, src));
             logEntry.setStatus("Failed: " + e.getMessage());
 
@@ -393,7 +393,7 @@ public class AttendanceController {
         LocalDate target;
 
         try {
-            target = (date != null && !date.trim().isEmpty()) ? LocalDate.parse(date) : LocalDate.now();
+            target = (date != null && !date.isBlank()) ? LocalDate.parse(date) : LocalDate.now();
         } catch (Exception e) {
             target = LocalDate.now();
         }
@@ -427,7 +427,7 @@ public class AttendanceController {
             AttendanceReportLog logEntry = new AttendanceReportLog();
             logEntry.setReportDate(weekStart);
             logEntry.setType("Weekly");
-            String src = (source != null && !source.trim().isEmpty()) ? source : "Manual";
+            String src = (source != null && !source.isBlank()) ? source : "Manual";
             logEntry.setSummary(buildSummary(summary, src));
             logEntry.setStatus("Success");
 
@@ -442,7 +442,7 @@ public class AttendanceController {
             AttendanceReportLog logEntry = new AttendanceReportLog();
             logEntry.setReportDate(java.time.LocalDate.now());
             logEntry.setType("Weekly");
-            String src = (source != null && !source.trim().isEmpty()) ? source : "Manual";
+            String src = (source != null && !source.isBlank()) ? source : "Manual";
             logEntry.setSummary(buildSummary(0, src));
             logEntry.setStatus("Failed: " + e.getMessage());
 
@@ -456,7 +456,7 @@ public class AttendanceController {
     public ResponseEntity<String> previewWeeklyHtml(@RequestParam(required = false) String date) {
         LocalDate target;
         try {
-            target = (date != null && !date.trim().isEmpty()) ? LocalDate.parse(date) : LocalDate.now();
+            target = (date != null && !date.isBlank()) ? LocalDate.parse(date) : LocalDate.now();
         } catch (Exception e) {
             target = LocalDate.now();
         }

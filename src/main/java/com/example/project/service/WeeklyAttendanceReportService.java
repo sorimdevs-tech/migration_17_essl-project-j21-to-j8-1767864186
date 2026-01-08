@@ -273,7 +273,7 @@ public class WeeklyAttendanceReportService {
     }
 
     private String normalizeDurationText(String raw) {
-        if (raw == null || raw.trim().isEmpty()) return "0hr 0m";
+        if (raw == null || raw.isBlank()) return "0hr 0m";
 
         raw = raw.trim().toLowerCase();
 
@@ -303,7 +303,7 @@ public class WeeklyAttendanceReportService {
     }
 
     private int parseDurationToMinutes(String value) {
-        if (value == null || value.trim().isEmpty()) return 0;
+        if (value == null || value.isBlank()) return 0;
         try {
             String clean = value.replace("hr", "").replace("m", "").trim();
             String[] parts = clean.split("\\s+");
